@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "test": "node tests.mjs"
+    "test": "node tests.mjs",
+    "test:content": "node content.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

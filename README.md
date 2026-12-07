@@ -32,3 +32,8 @@ Modelos criados com Blender 4.3.2. Instale o Blender para editar ou regenerar os
 - Revisão visual no navegador: `node art/check-models.mjs` (servidor na porta 3000).
 - Materiais PBR, geometria arredondada, vidro com parede interna, madeira com veios, carrinho detalhado e colher côncava.
 A iluminação de estúdio do Blender e a iluminação em tempo real do navegador são diferentes. Transparência simplificada para compatibilidade web. As imagens PNG de estúdio são prévias de revisão; a versão interativa usa diretamente os modelos GLB.
+
+## Bilingual exploration / Exploração bilíngue
+Use **Português / English** to switch all game text and narration requests. The selected language is saved locally. New observation tips, color keys, a pause button, a vapor prediction activity and a fifth particle level explain what each drawing represents. Proton and neutron views show their three valence quarks; electrons are presented as elementary particles.
+
+`npm run test:content` verifies complete content in both languages. `TEST_BASE_URL=http://localhost:3000 npm test` runs the browser regression suite with the app running. See [RESEARCH.md](RESEARCH.md) for sources, scientific simplifications, limitations and future suggestions.
