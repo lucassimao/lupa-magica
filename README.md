@@ -1,0 +1,34 @@
+# Lupa mágica
+
+[Jogar online](https://lupa-magica-descobertas.lucas959446.chatgpt.site)
+
+Jogo educativo em português para explorar água, madeira, plástico e alumínio. React, TypeScript, Three.js, React Three Fiber, Drei e Vite.
+
+## Executar
+```sh
+npm ci
+npm run dev
+```
+O servidor usa a porta 3000. `npm run build` verifica TypeScript e gera `dist/` para hospedagem estática.
+
+## Verificar
+Com o servidor em execução:
+```sh
+npx playwright install chromium
+npm test
+```
+O teste percorre os quatro materiais, estados da água, montagem de H₂O, persistência das descobertas e layout móvel.
+
+## Modelo educativo
+As transições trocam representações em escalas diferentes. Cores, distâncias e movimentos não estão em escala real. Madeira: células e exemplo de celulose. Plástico: cadeias genéricas. Colher: alumínio. Nuvem eletrônica: representação qualitativa, sem órbitas. Os pontos da nuvem não contam elétrons individuais. A visualização do gelo é esquemática, não uma rede cristalina exata.
+
+Narração opcional via Web Speech API, dependente das vozes do navegador. Progresso local, sem conta ou backend. Os quatro objetos usam modelos GLB autorais criados no Blender; moléculas e estruturas continuam procedurais. Fontes Google com fallback local. Requer WebGL. Validar o desempenho e a voz no tablet de destino.
+
+## Objetos criados no Blender
+Modelos criados com Blender 4.3.2. Instale o Blender para editar ou regenerar os modelos.
+- Fontes editáveis e cenas de estúdio: `art/water.blend`, `art/wood.blend`, `art/plastic.blend`, `art/metal.blend`.
+- Modelos usados pelo jogo: `public/models/*.glb` (aproximadamente 1,8 MB no total).
+- Gerador reproduzível: `blender -b -t 6 --python art/create_models.py`.
+- Revisão visual no navegador: `node art/check-models.mjs` (servidor na porta 3000).
+- Materiais PBR, geometria arredondada, vidro com parede interna, madeira com veios, carrinho detalhado e colher côncava.
+A iluminação de estúdio do Blender e a iluminação em tempo real do navegador são diferentes. Transparência simplificada para compatibilidade web. As imagens PNG de estúdio são prévias de revisão; a versão interativa usa diretamente os modelos GLB.
