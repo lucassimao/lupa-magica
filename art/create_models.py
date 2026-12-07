@@ -34,7 +34,7 @@ def export(name):
  # Apply modifiers and curves so GLB exactly matches the authored meshes.
  bpy.ops.object.select_all(action='SELECT');bpy.context.view_layer.objects.active=list(bpy.context.selected_objects)[0];bpy.ops.object.convert(target='MESH')
  # Merge static truck parts by material to reduce browser draw calls.
- if name=='plastic':
+ if name in ('plastic','body'):
   groups={}
   for obj in list(bpy.context.selected_objects):
    key=obj.data.materials[0].name if obj.data.materials else 'unpainted'
@@ -95,3 +95,8 @@ me=bpy.data.meshes.new('Concave spoon bowl');me.from_pydata(vs,[],fs);me.update(
 box('Rounded handle',(0,-.94,.07),(.22,1.92,.085),metal,.065)
 uv('Handle rounded end',(0,-1.86,.07),(.15,.20,.048),metal)
 export('metal')
+
+clear()
+from body_avatar import build as build_body
+build_body(mat,box,uv,cyl,curve,lathe)
+export('body')

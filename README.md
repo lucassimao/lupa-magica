@@ -42,3 +42,8 @@ Use **Português / English** to switch all game text and narration requests. The
 O brinquedo foi remodelado a partir de três fotos fornecidas pelo usuário: picape cinza com grafismos amarelos e pretos, vidros âmbar, caçamba aberta com gaiola amarela, chassi elevado e quatro pneus grandes com sulcos em V. A geometria e os grafismos são autorais; as fotos não são incluídas no repositório. Medidas e detalhes não visíveis são aproximados.
 
 `art/monster_truck.py` define o novo modelo; `ONLY_MODEL=plastic blender -b -t 6 --python art/create_models.py` regenera `art/plastic.blend`, `public/models/plastic.glb` e a imagem de revisão. O nome técnico `plastic` foi mantido para compatibilidade com as atividades; a composição real das peças não foi inferida das fotos.
+
+## Nosso corpo / Our body
+Quinto exemplo: personagem infantil vestido, células animais esquemáticas, montagem de uma molécula de água, átomo de oxigênio-16 e partículas. Cabelo castanho e pose inspirados na referência; não é uma reconstrução anatômica ou biométrica. A foto original não é distribuída. O modelo está em `art/body.blend` e `public/models/body.glb`; `art/body_avatar.py` define sua geometria. Para regenerar: `ONLY_MODEL=body blender -b -t 6 --python art/create_models.py`.
+
+As legendas distinguem membrana, interior e núcleo celular. As dicas diferenciam explicitamente núcleo celular de núcleo atômico e explicam que água é apenas uma das muitas substâncias presentes no corpo. Todo o conteúdo está em português e inglês. O contador de descobertas e a seleção móvel agora incluem cinco exemplos.

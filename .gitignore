@@ -11,3 +11,6 @@ desktop.png
 mobile.png
 art/game-*.png
 art/*.png
+
+__pycache__/
+*.pyc

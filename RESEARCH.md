@@ -27,3 +27,6 @@ These are suggestions, not included features:
 
 ## Verification
 TypeScript/production build and exhaustive language-key/content parity checks pass. The browser regression script includes both languages, prediction feedback, pause state, molecule assembly, all three particles, language persistence and mobile overflow. The managed preview relay failed during this update, so that expanded browser suite was not executed in this environment.
+
+## Fifth example: our body
+A fully clothed, stylized avatar leads to a schematic group of animal cells, then one example of their many molecules (water), then oxygen-16 and subatomic particles. Cell nuclei are explicitly distinguished from atomic nuclei. The geometry does not represent the photographed child's anatomy, health or exact composition. The supplied photo is not embedded or published. Content parity includes all five examples; the browser regression script now includes the body/cell/water/oxygen path.

@@ -10,9 +10,9 @@ await page.getByRole('button',{name:'❄ Gelo'}).click();await page.getByText('N
 await page.getByRole('button',{name:'☀ Vapor'}).click();await page.getByText('No vapor, as moléculas', {exact:false}).waitFor();
 await page.getByRole('button',{name:'Mais pertinho'}).click();
 await page.getByRole('button',{name:'Juntar hidrogênio',exact:false}).click();await page.getByRole('button',{name:'Juntar hidrogênio',exact:false}).click();await page.getByText('Você montou uma molécula', {exact:false}).waitFor();
-await page.getByRole('button',{name:'Mais pertinho'}).click();await page.getByText('1 / 4 descobertas',{exact:false}).waitFor();
-for(const name of ['Madeira','Brinquedo','Colher']){await page.getByRole('button',{name:new RegExp(name)}).first().click();for(let i=0;i<3;i++){await page.getByRole('button',{name:i===0?'Vamos explorar':'Mais pertinho'}).click();await page.waitForTimeout(200);}}
-await page.getByText('4 / 4 descobertas',{exact:false}).waitFor();await page.reload();await page.getByText('4 / 4 descobertas',{exact:false}).waitFor();
+await page.getByRole('button',{name:'Mais pertinho'}).click();await page.getByText('1 / 5 descobertas',{exact:false}).waitFor();
+for(const name of ['Madeira','Brinquedo','Colher','Nosso corpo']){await page.getByRole('button',{name:new RegExp(name)}).first().click();for(let i=0;i<3;i++){await page.getByRole('button',{name:i===0?'Vamos explorar':'Mais pertinho'}).click();await page.waitForTimeout(200);}}
+await page.getByText('5 / 5 descobertas',{exact:false}).waitFor();await page.reload();await page.getByText('5 / 5 descobertas',{exact:false}).waitFor();
 await page.setViewportSize({width:390,height:844});await page.waitForTimeout(1000);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:'mobile.png',fullPage:true});
 await page.getByRole('button',{name:'Guia para explorar'}).click();await page.getByRole('dialog').waitFor();await page.getByRole('button',{name:'Fechar guia'}).click();
 await page.getByRole('button',{name:'English',exact:true}).click();
@@ -39,4 +39,13 @@ await page.getByText('O elétron é uma partícula elementar:',{exact:false}).wa
 await page.getByRole('button',{name:'English',exact:true}).click();
 await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),'en');
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+await page.getByRole('button',{name:'Our body',exact:false}).first().click();
+await page.getByRole('button',{name:'Let’s explore',exact:true}).click();
+await page.getByText('Cell membrane',{exact:true}).waitFor();
+await page.getByRole('button',{name:'Look closer',exact:true}).click();
+await page.getByRole('button',{name:'Add hydrogen',exact:false}).click();
+await page.getByRole('button',{name:'Add hydrogen',exact:false}).click();
+await page.getByText('You built a water molecule!',{exact:false}).waitFor();
+await page.getByRole('button',{name:'Look closer',exact:true}).click();
+await page.getByText('We chose oxygen-16',{exact:false}).waitFor();
 assert.deepEqual(errors,[]);console.log('PASS: four materials, water states, assembly, discovery persistence, mobile layout and help; no browser errors.');await browser.close();
