@@ -33,14 +33,27 @@ def export(name):
  if os.environ.get('ONLY_MODEL') and os.environ['ONLY_MODEL'] != name:return
  # Apply modifiers and curves so GLB exactly matches the authored meshes.
  bpy.ops.object.select_all(action='SELECT');bpy.context.view_layer.objects.active=list(bpy.context.selected_objects)[0];bpy.ops.object.convert(target='MESH')
+ # Merge static truck parts by material to reduce browser draw calls.
+ if name=='plastic':
+  groups={}
+  for obj in list(bpy.context.selected_objects):
+   key=obj.data.materials[0].name if obj.data.materials else 'unpainted'
+   groups.setdefault(key,[]).append(obj)
+  for key,objects in groups.items():
+   bpy.ops.object.select_all(action='DESELECT')
+   for obj in objects:obj.select_set(True)
+   bpy.context.view_layer.objects.active=objects[0]
+   if len(objects)>1:bpy.ops.object.join()
+   bpy.context.object.name=key
+  bpy.ops.object.select_all(action='SELECT')
  bpy.ops.export_scene.gltf(filepath=f'{ROOT}/public/models/{name}.glb',export_format='GLB',use_selection=True)
  # Add an editable studio scene, excluded from the GLB above.
  floor=mat('Warm studio floor',(.83,.86,.79),rough=.75);box('Studio plinth',(0,0,-1.55),(200,200,.1),floor,.01)
- scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=64;scene.cycles.use_denoising=False
+ scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=128 if name=='plastic' else 64;scene.cycles.use_denoising=False
  scene.world.color=(.32,.32,.32)
  for loc,power,size in [((3,-4,6),650,4),((-4,-1,3),450,3),((1,4,5),800,3)]:
   bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.rotation_euler=(Vector((0,0,0))-o.location).to_track_quat('-Z','Y').to_euler()
- bpy.ops.object.camera_add(location=(3,-5,3));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=4.5;scene.camera=cam
+ bpy.ops.object.camera_add(location=(3,-5,3));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=5.4 if name=='plastic' else 4.5;scene.camera=cam
  scene.render.resolution_x=700;scene.render.resolution_y=700;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.filepath=f'{ROOT}/art/{name}.png'
  bpy.ops.wm.save_as_mainfile(filepath=f'{ROOT}/art/{name}.blend');bpy.ops.render.render(write_still=True)
 clear()
@@ -62,17 +75,10 @@ for i in range(15):
  curve('Side grain',[(.912,y+.012*math.sin(z*7+i),z) for z in [-.77+j*1.54/40 for j in range(41)]],grain,.004)
 export('wood')
 clear()
-purple=mat('Lilac toy paint',(.43,.32,.72),rough=.27);light=mat('Lavender roof',(.65,.56,.87),rough=.3);tire=mat('Soft charcoal rubber',(.055,.075,.08),rough=.7);hub=mat('Cream wheel hubs',(.91,.84,.64),rough=.33);window=mat('Blue tinted windows',(.18,.37,.46),rough=.19);white=mat('Warm headlights',(1,.88,.57),rough=.2);red=mat('Coral tail lights',(.85,.19,.12),rough=.2)
-box('Rounded toy body',(0,0,-.1),(2.5,1.22,.65),purple,.24);box('Cabin',( -.18,0,.43),(1.38,1.04,.85),light,.23)
-for y in [-.524,.524]:
- for x in [-.52,.12]:box('Side window',(x,y,.48),(.49,.028,.43),window,.09)
-box('Front windscreen',(.518,0,.48),(.032,.80,.43),window,.08);box('Rear windscreen',(-.878,0,.48),(.03,.78,.43),window,.08)
-for x in [-.77,.77]:
- for y in [-.65,.65]:
-  cyl('Rubber wheel',(x,y,-.4),.37,.23,tire,(math.pi/2,0,0));cyl('Hub cap',(x,y*1.20,-.4),.205,.025,hub,(math.pi/2,0,0));cyl('Hub center',(x,y*1.23,-.4),.075,.03,purple,(math.pi/2,0,0))
-for y in [-.37,.37]:
- uv('Headlight',(1.23,y,-.05),(.04,.14,.13),white);uv('Tail light',(-1.23,y,-.06),(.04,.12,.10),red)
-box('Front bumper',(1.24,0,-.31),(.08,.8,.12),hub,.04);box('Rear bumper',(-1.24,0,-.31),(.08,.8,.12),hub,.04)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from monster_truck import build
+build(mat,box,uv,cyl,curve,lathe)
 export('plastic')
 clear()
 metal=mat('Polished brushed aluminum',(.67,.74,.79),metal=1,rough=.22)

@@ -37,3 +37,8 @@ A iluminação de estúdio do Blender e a iluminação em tempo real do navegado
 Use **Português / English** to switch all game text and narration requests. The selected language is saved locally. New observation tips, color keys, a pause button, a vapor prediction activity and a fifth particle level explain what each drawing represents. Proton and neutron views show their three valence quarks; electrons are presented as elementary particles.
 
 `npm run test:content` verifies complete content in both languages. `TEST_BASE_URL=http://localhost:3000 npm test` runs the browser regression suite with the app running. See [RESEARCH.md](RESEARCH.md) for sources, scientific simplifications, limitations and future suggestions.
+
+## Monster truck de referência
+O brinquedo foi remodelado a partir de três fotos fornecidas pelo usuário: picape cinza com grafismos amarelos e pretos, vidros âmbar, caçamba aberta com gaiola amarela, chassi elevado e quatro pneus grandes com sulcos em V. A geometria e os grafismos são autorais; as fotos não são incluídas no repositório. Medidas e detalhes não visíveis são aproximados.
+
+`art/monster_truck.py` define o novo modelo; `ONLY_MODEL=plastic blender -b -t 6 --python art/create_models.py` regenera `art/plastic.blend`, `public/models/plastic.glb` e a imagem de revisão. O nome técnico `plastic` foi mantido para compatibilidade com as atividades; a composição real das peças não foi inferida das fotos.
